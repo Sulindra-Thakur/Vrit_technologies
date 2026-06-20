@@ -5,12 +5,3 @@ token.json
 # Python cache
 __pycache__/
 *.pyc
-
-# Optional: Ignore media/data files if you don't want them on GitHub
-*.jpg
-*.png
-*.pdf
-*.csv
-QA/*.png
-QA/*.pdf
-QA/*.csv
