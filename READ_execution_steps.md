@@ -1,13 +1,30 @@
-
 # Signup Automation Script (Playwright + Python)
+This project is a complete multi-step signup flow automated using Playwright with Python.
+It includes end to end signup process like user registration, OTP verification through Gmail, dropdown handling, random data selection, file uploads and capturing screenshots.
 
-In this project, automates and end-to-end multi step used for signup flow Playwright(PYTHON).
-It covers from Automation, OTP verification via Gmail, dropdown handling to random selection of data and file uploads.
+This automation reduces manual effort and enables the signup flow to be tested quickly and efficiently.
 
+## Project Overview:-
+This automation script covers the entire signup process on the website:
+Target URL: https://authorized-partner.vercel.app/
+
+The Script automatically:
+- Opens signup page
+- Clicks Get Started
+- Accepts Term & Conditions
+- Fills Personal Details
+- Generates dynamic email and phone number
+- Fetches OTP from Gmail
+- Fills Agency, Professional Experience, Verification Prefernces details
+- Handles Dropdown and Random Selection
+- Uploads file random
+- Captures screenshots at every step
+- Print all detailed execution logs in terminal
 ## Environment Setup:
 - Language : Python 3.14.2
 - Automation Framework: Playwright
 - Browser used: Chromium
+- OTP Source: Gmail API / Gmail OTP reader script
 
 ## Prerequisites:
 Before Start the Script:
@@ -16,21 +33,44 @@ Before Start the Script:
 - Playwright installed
 - Internet connection enabled
 - Gmail account access for OTP reading
+- Required project file placed inside project folder
+
+## Project Structure:-
+Vrit/
+├── signup_automation_script.py
+├── gmail_otp_reader.py
+├── creadentails.json
+├── token.json
+├── 1.jpg
+├── 2.jpg
+├── 3.jpg
+├── 4.pdf
+├── 5.csv
+├── Test_Reports/
+└── READ_execution_steps.md
 
 ## Setup instrucations:
 
 ### Step 1: Create Project Folder
 - Create a Folder on Desktop
-    - QA
+    - Vrit
 
 ### Step 2: Add Script file
 - signup_automation_script.py
 - gmail_otp_reader.py
+- creadentails.json
+- token.json
+And add some files for uploading testing:
+- 1.jpg
+- 2.jpg
+- 3.jpg
+- 4.pdf
+- 5.csv
 
 ### Step 3: Install Dependencies:
-- install Playwright
-    - pip install playwright
-- facing issue while install playwright then, i use
+install Playwright
+- pip install playwright
+- if the above command does not work. we use:
     - python -m pip install playwright
 
 ### Step 4: (Option Manual Browser install notes)
@@ -44,20 +84,7 @@ Before Start the Script:
 ### Step 4: How to Run
 - python signup_automation_script.py
 
-📁 Project Structure
 
-QA/
-├── signup_automation_script.py
-├── gmail_otp_reader.py
-├── creadentails.json
-├── token.json
-├── 1.jpg
-├── 2.jpg
-├── 3.jpg
-├── 4.pdf
-├── 5.csv
-├── Test_Reports(Folder)
-└── READ_execution_steps.md
  
 ## Features 
 - Automated signup flow (multi-step form)
@@ -67,71 +94,77 @@ QA/
 - Smart dropdown handling
 - Random selections
 - File upload automation
-- Step-by-step test execution logs with real-time terminal output 
-(shows which fields are being filled and current progress like step 1/2/3...)
 - Automatic screenshot capture for every step and storage in `Test_Reports` folder
 - Detailed execution tracking displayed in terminal (logs every input value and action performed)
+- Upload_file in last step is also store in Upload_file folder
 
 
 ## Automation Flow
 
 ### 1. Initial Setup:
-- Launches browser (non-headless mode)
+- Launches Chromium browser (non-headless mode)
 - Opens signup page (https://authorized-partner.vercel.app/)
 
-### 2. User Registration:
-- Clicks "Get Started"
-- Accepts Terms & Conditions
-- Fills personal details:
-    - First name
-    - Last name
-    - Dynamic email
-    - Dynamic phone number
-    - Password
+### 2. Get Started and Terms Acceptance
+- Click Get Started
+- check terms of Services and Privacy Policy
+- Continue
+### 3. Personal Details
+- First name
+- Last name
+- Dynamic email
+- Dynamic phone number
+- Password
+- Confirm Password
 
-### 3. OTP Verification
+### 4. OTP Verification
 - Waits for OTP screen
 - Fetches OTP from Gmail using:
-    - get_latest_otp_from_gmail()
+    - get_latest_otp_from_gmail((target_email = Dynamic_email))
 - Auto-fills OTP fields
 - Verifies account
 
-### 4. Agency Details:
+### 5. Agency Details:
 - Agency name
-- Role
-- Email
+- Role in Agency
+- Email Address
 - Address
-- Region selection (Nepal dropdown handling)
+- Region of Operation
 
-### 5. Experience & Services
-- Selects random experience level
-- Enters:
-    - Students handled
-    - Focus area
-    - Success metrics
-- Randomly selects services
-    - Career Counseling
-    - Admission Applications
-    - Visa Processing
-    - Test Prepration
-
+### 6. Professional Experience
+- Year of experience
+- Number of Student Recruited Annually
+- Focus area
+- success metrics
+- services provided
+    
 ### 6. Business Preferences
 - Registration number (random)
 - Preferred country selection
-- Institution type selection:
-    - Universities / Colleges / Vocational School / Other
+- Preferred Institution type
 - Certification selection
+- File Uploads
 
-### 7. File Upload:
-- Randomly uploads 2 files
+### 8. Test_Report:
+- Screenshots of each page/step are stored in this folder.(Inside Test_Reports Folder):
+    - step1_personal_details.png
+    - step2_otp_entered.png
+    - step3_agency_details.png
+    - step3_professional_experience.png
+    - step4_final_submission.png
+- This help in debugging and Verify Execution flow.
 
-## Test Data Used
+### 9. Important Function Used in the Script
+- Select_random_dropdown_option()
+- get_latest_otp_from gmail()
+
+## Test Data Used in Automation
 - Email (Dynamic)
     - To avoid duplicate registration:
         - surithakur2k22+timestamp@gmail.com
 
 - Phone Number (Dynamic)
-    - Generated using timestamp:
+    - To avoid duplicate Phone Number:
         - 9845XXXXXX
 
 - OTP Source:

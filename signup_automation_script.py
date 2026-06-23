@@ -337,7 +337,7 @@ def signup_automation_script():
             step4_filled += 1
 
             # File Upload Section
-            qa_folder_path = os.path.join(current_dir, "QA")
+            qa_folder_path = os.path.join(current_dir, "Upload_file")
             all_possible_files = []
             if os.path.exists(qa_folder_path):
                 all_files_in_qa = os.listdir(qa_folder_path)
